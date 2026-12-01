@@ -1,0 +1,19 @@
+services:
+  credit-service:
+    build: ./credit-service-repo
+    ports: ["8081:8081"]
+
+  debit-service:
+    build: ./debit-service-repo
+    ports: ["8082:8082"]
+    environment:
+      CREDIT_SERVICE_URL: http://credit-service:8081
+    depends_on: [credit-service]
+
+  bank-frontend:
+    build: ./bank-frontend-repo
+    ports: ["8080:8080"]
+    environment:
+      CREDIT_SERVICE_URL: http://credit-service:8081
+      DEBIT_SERVICE_URL: http://debit-service:8082
+    depends_on: [credit-service, debit-service]

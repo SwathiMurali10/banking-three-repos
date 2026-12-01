@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sample Bank</title>
+    <style>
+        body  { font-family: sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+        form  { margin-bottom: 1rem; }
+        input, button { padding: .5rem; margin: .2rem 0; }
+        table { width: 100%; border-collapse: collapse; }
+        td, th { border-bottom: 1px solid #ccc; padding: .4rem; text-align: left; }
+        .msg  { background: #eef; padding: .6rem; }
+    </style>
+</head>
+<body>
+<h1>Sample Bank</h1>
+
+<p class="msg" th:if="${message}" th:text="${message}"></p>
+<p class="msg" th:if="${unavailable}">Banking services are unavailable.</p>
+
+<form method="get" th:action="@{/}">
+    <input name="accountId" th:value="${accountId}" pattern="[A-Za-z0-9\-]{1,30}" required>
+    <button>View account</button>
+</form>
+
+<form method="post" th:action="@{/transactions}">
+    <input type="hidden" name="accountId" th:value="${accountId}">
+    <input type="number" name="amount" step="0.01" min="0.01" placeholder="Amount" required>
+    <button name="type" value="credit">Credit</button>
+    <button name="type" value="debit">Debit</button>
+</form>
+
+<th:block th:if="${balance != null}">
+    <h2>Balance: <span th:text="${balance}"></span></h2>
+    <table>
+        <tr><th>Type</th><th>Amount</th><th>Time (UTC)</th></tr>
+        <tr th:each="t : ${credits.transactions}">
+            <td>Credit</td><td th:text="${t.amount}"></td><td th:text="${t.createdAt}"></td>
+        </tr>
+        <tr th:each="t : ${debits.transactions}">
+            <td>Debit</td><td th:text="${t.amount}"></td><td th:text="${t.createdAt}"></td>
+        </tr>
+    </table>
+</th:block>
+</body>
+</html>

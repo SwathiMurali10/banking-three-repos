@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Banking sample: three repos
 
 | Repo | Port | Endpoints |
@@ -29,3 +30,6 @@ Each repo is self-contained. `docker-compose.yml` is only for running them toget
 ## Not production ready
 Data is held in memory (lost on restart), run one instance of each service, and there is no
 authentication, CSRF protection, TLS or duplicate-request protection.
+=======
+# banking-three-repos
+>>>>>>> a31e79fa02d43008194feda7f8b2e0b48f50c039

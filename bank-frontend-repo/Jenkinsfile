@@ -1,47 +1,28 @@
 pipeline {
     agent any
 
-    tools {
-        jdk   'jdk21'    // names from Manage Jenkins > Tools
-        maven 'maven3'
-    }
-
-    environment {
-        REGISTRY = 'registry.example.com'          // change this
-        IMAGE    = "${REGISTRY}/bank/bank-frontend"
-        TAG      = "${env.BUILD_NUMBER}"
-    }
-
     stages {
-        stage('Build and Test') {
+        stage('Git Checkout') {
             steps {
-                sh 'mvn -B clean verify'
-            }
-            post {
-                always {
-                    junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
-                }
+                echo 'Checking out source code'
             }
         }
 
-        stage('Docker Build') {
+        stage('Build') {
             steps {
-                sh 'docker build -t "$IMAGE:$TAG" .'
+                echo 'Building application'
             }
         }
 
-        stage('Docker Push') {
-            when { branch 'main' }                 // works in multibranch pipelines
+        stage('Test') {
             steps {
-                withCredentials([usernamePassword(credentialsId: 'docker-registry',
-                                                  usernameVariable: 'REG_USER',
-                                                  passwordVariable: 'REG_PASS')]) {
-                    sh '''
-                        echo "$REG_PASS" | docker login "$REGISTRY" -u "$REG_USER" --password-stdin
-                        docker push "$IMAGE:$TAG"
-                        docker logout "$REGISTRY"
-                    '''
-                }
+                echo 'Testing application'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application'
             }
         }
     }

@@ -8,6 +8,7 @@ public final class Balance {
     }
 
     public static BigDecimal of(AccountSummary credits, AccountSummary debits) {
+        System.out.println("test123")
         return credits.total().subtract(debits.total());
     }
 }
